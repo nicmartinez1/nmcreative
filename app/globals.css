@@ -1168,6 +1168,329 @@ button.ws-btn-ghost:disabled {
   margin-bottom: 0.7rem;
 }
 
+/* ---------- AI site assistant ---------- */
+.ws-assistant {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 120;
+  font-family: var(--font-body);
+}
+
+.ws-assistant-launcher {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 3.5rem;
+  padding: 0 1.2rem;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(110deg, var(--accent), var(--accent-2));
+  color: #fff;
+  box-shadow: 0 10px 30px rgba(21, 14, 40, 0.25);
+  font: 600 0.95rem var(--font-body);
+  cursor: pointer;
+}
+
+.ws-assistant-launcher svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ws-assistant-launcher > span {
+  font-size: 1.65rem;
+  line-height: 1;
+}
+
+.ws-assistant-panel {
+  display: flex;
+  flex-direction: column;
+  width: min(390px, calc(100vw - 2rem));
+  height: min(640px, calc(100dvh - 6rem));
+  margin-bottom: 0.75rem;
+  overflow: hidden;
+  border: 1px solid rgba(21, 14, 40, 0.12);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 24px 70px rgba(21, 14, 40, 0.24);
+}
+
+.ws-assistant-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.15rem;
+  background: linear-gradient(110deg, rgba(255, 61, 122, 0.08), rgba(155, 107, 255, 0.1));
+  border-bottom: 1px solid var(--line);
+}
+
+.ws-assistant-eyebrow {
+  color: var(--accent-dim);
+  font: 500 0.65rem var(--font-mono);
+  letter-spacing: 0.12em;
+}
+
+.ws-assistant-header h2 {
+  margin-top: 0.2rem;
+  font: 600 1.15rem var(--font-display);
+}
+
+.ws-assistant-close {
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--paper);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.ws-assistant-conversation {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.ws-assistant-message {
+  max-width: 88%;
+  padding: 0.7rem 0.85rem;
+  border-radius: 14px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.ws-assistant-message-bot {
+  align-self: flex-start;
+  border: 1px solid rgba(155, 107, 255, 0.15);
+  border-bottom-left-radius: 4px;
+  background: #f7f4fc;
+  color: var(--paper);
+}
+
+.ws-assistant-message-user {
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+  background: var(--paper);
+  color: #fff;
+}
+
+.ws-assistant-inline-link {
+  display: block;
+  margin-top: 0.55rem;
+  color: var(--accent-dim);
+  font-weight: 600;
+}
+
+.ws-assistant-chat-form {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.ws-assistant-chat-form input,
+.ws-assistant-lead-form input:not([type="checkbox"]),
+.ws-assistant-lead-form textarea {
+  min-width: 0;
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid rgba(21, 14, 40, 0.18);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--paper);
+  font: 0.84rem var(--font-body);
+}
+
+.ws-assistant-chat-form input:focus,
+.ws-assistant-lead-form input:focus,
+.ws-assistant-lead-form textarea:focus {
+  outline: 2px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border-color: var(--accent);
+}
+
+.ws-assistant-chat-form button {
+  flex: 0 0 2.6rem;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 9px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+
+.ws-assistant-chat-form button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ws-assistant-chat-form button svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ws-assistant-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.6rem 1rem 0.85rem;
+  border-top: 1px solid var(--line);
+}
+
+.ws-assistant-footer > span {
+  color: rgba(21, 14, 40, 0.57);
+  font-size: 0.66rem;
+  text-align: center;
+}
+
+.ws-assistant-secondary,
+.ws-assistant-submit {
+  min-height: 2.45rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: 9px;
+  font: 600 0.8rem var(--font-body);
+  cursor: pointer;
+}
+
+.ws-assistant-secondary {
+  border: 1px solid rgba(21, 14, 40, 0.18);
+  background: #fff;
+  color: var(--paper);
+}
+
+.ws-assistant-submit {
+  border: 0;
+  background: var(--accent);
+  color: #fff;
+}
+
+.ws-assistant-submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.ws-assistant-lead-form,
+.ws-assistant-confirm {
+  display: grid;
+  gap: 0.65rem;
+  width: 100%;
+}
+
+.ws-assistant-form-intro {
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.ws-assistant-lead-form > label {
+  display: grid;
+  gap: 0.3rem;
+  color: rgba(21, 14, 40, 0.78);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.ws-assistant-lead-form textarea {
+  resize: vertical;
+}
+
+.ws-assistant-lead-form fieldset {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem;
+  border: 0;
+}
+
+.ws-assistant-lead-form legend {
+  margin-bottom: 0.35rem;
+  color: rgba(21, 14, 40, 0.78);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.ws-assistant-startup,
+.ws-assistant-service {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  color: rgba(21, 14, 40, 0.78);
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+.ws-assistant-startup input,
+.ws-assistant-service input {
+  margin-top: 0.1rem;
+  accent-color: var(--accent);
+}
+
+.ws-assistant-privacy {
+  color: rgba(21, 14, 40, 0.6);
+  font-size: 0.68rem;
+  line-height: 1.4;
+}
+
+.ws-assistant-confirm dl {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: 0.35rem 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.ws-assistant-confirm dt {
+  color: rgba(21, 14, 40, 0.58);
+  font-weight: 600;
+}
+
+.ws-assistant-confirm dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.ws-assistant-confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.ws-assistant-error {
+  color: #a32035;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 480px) {
+  .ws-assistant {
+    right: max(0.75rem, env(safe-area-inset-right));
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+
+  .ws-assistant-panel {
+    width: calc(100vw - 1.5rem);
+    height: min(640px, calc(100dvh - 5.5rem));
+  }
+}
+
 /* section washes bleed full viewport width, not just the constrained
    content column, so there's no visible seam at the column edge */
 .ws-services::before,
